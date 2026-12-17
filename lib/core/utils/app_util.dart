@@ -28,7 +28,7 @@ class AppUtil {
 
     _cacheDir = await getApplicationCacheDirectory();
     if (Platform.isLinux) {
-      _configDir = (await ThanPkgLinux.getInstance.pathHandler
+      _configDir = (await ThanPkgLinux.instance.pathHandler
           .getApplicationConfigDirectory())!;
     }
     if (Platform.isAndroid) {

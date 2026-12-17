@@ -22,9 +22,9 @@ class AppUtils {
 
   static Future<String?> getPlatformDownloadPath() async {
     if (Platform.isAndroid) {
-      return ThanPkgAndroid.getInstance.pathHandler.getDownloadPath();
+      return ThanPkgAndroid.instance.pathHandler.getDownloadPath();
     } else if (Platform.isLinux) {
-      final path = await ThanPkgLinux.getInstance.pathHandler
+      final path = await ThanPkgLinux.instance.pathHandler
           .getDownloadsDirectory();
       if (path == null) return null;
       return path;

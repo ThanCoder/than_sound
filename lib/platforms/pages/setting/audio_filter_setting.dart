@@ -10,7 +10,7 @@ class AudioFilterSetting extends StatefulWidget {
 }
 
 class _AudioFilterSettingState extends State<AudioFilterSetting> {
-  final cf = CFBStore.getInstance;
+  final cf = CFBStore.instance;
   ColorScheme get col => Theme.of(context).colorScheme;
   final durs = [5, 10, 15, 20, 21, 25, 30];
 

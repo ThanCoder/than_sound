@@ -9,7 +9,7 @@ class BluetoothControlSetting extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final cf = CFBStore.getInstance;
+    final cf = CFBStore.instance;
     final col = context.colorScheme;
     return StreamBuilder(
       stream: cf.stream.put.where((e) => e.key == audioBluetoothControlKeyName),

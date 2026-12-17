@@ -46,7 +46,7 @@ class AllFileStateController extends IController {
   Stream<AllFileResetEvent> get resetEvent =>
       event.whereType<AllFileResetEvent>();
 
-  final _cf = CFBStore.getInstance;
+  final _cf = CFBStore.instance;
   @override
   Future<void> init() async {
     _cf.stream.put

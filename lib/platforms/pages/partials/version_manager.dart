@@ -17,12 +17,12 @@ class VersionManager extends StatelessWidget {
     return GestureDetector(
       onTap: () {
         if (Platform.isAndroid) {
-          ThanPkgAndroid.getInstance.launchHandler.launchUrl(
+          ThanPkgAndroid.instance.launchHandler.launchUrl(
             '$githubUrl/releases',
           );
         }
         if (Platform.isLinux) {
-          ThanPkgLinux.getInstance.launcher.launchUrl('$githubUrl/releases');
+          ThanPkgLinux.instance.launcher.launchUrl('$githubUrl/releases');
         }
       },
       child: Container(

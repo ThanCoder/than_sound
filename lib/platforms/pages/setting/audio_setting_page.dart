@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:than_sound/platforms/pages/setting/audio_media_scanner_setting.dart';
 import 'package:than_sound/ui/build_context_x.dart';
 
 import 'package:than_sound/platforms/pages/setting/audio_filter_setting.dart';
@@ -23,6 +24,7 @@ class AudioSettingPage extends StatelessWidget {
             children: [
               AudioEqHomePage.listTile(context),
               BluetoothControlSetting(),
+              AudioMediaScannerSetting(),
               AudioFilterSetting(),
             ],
           ),

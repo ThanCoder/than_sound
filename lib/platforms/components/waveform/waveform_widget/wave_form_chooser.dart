@@ -20,11 +20,11 @@ class WaveFormChooser extends StatelessWidget {
 
   static WaveFormType get current {
     return WaveFormType.fromValue(
-      CFBStore.getInstance.getString(audioContentWaveFormTypeKey),
+      CFBStore.instance.getString(audioContentWaveFormTypeKey),
     );
   }
 
-  final store = CFBStore.getInstance;
+  final store = CFBStore.instance;
 
   final list = WaveFormType.values
       .map(

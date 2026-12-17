@@ -8,21 +8,19 @@ import 'package:than_sound/platforms/components/sleep_timer/sleep_timer_page.dar
 import 'package:than_sound/platforms/components/sound_volume_menu.dart';
 import 'package:than_sound/platforms/components/audio_item_menu.dart';
 import 'package:than_sound/platforms/components/player_playlist_menu.dart';
-import 'package:than_sound/platforms/player_theme/interfaces/player_ui_context.dart';
-import 'package:than_sound/platforms/mobile/content/default_content/mobile_default_player_content_theme.dart';
-import 'package:than_sound/platforms/player_theme/ui_context_creator.dart';
-import 'package:than_sound/platforms/mobile/mobile_player_ui_actions.dart';
+import 'package:than_sound/platforms/pages/now_playing/player_theme/interfaces/player_ui_context.dart';
+import 'package:than_sound/platforms/pages/now_playing/mobile/now_playing_themes/mobile_default_player_content_theme.dart';
+import 'package:than_sound/platforms/pages/now_playing/player_theme/ui_context_creator.dart';
+import 'package:than_sound/platforms/pages/now_playing/mobile/mobile_player_ui_actions.dart';
 
-class MobileNowPlayingProviderPage extends StatefulWidget {
-  const MobileNowPlayingProviderPage({super.key});
+class MobileNowPlayingHome extends StatefulWidget {
+  const MobileNowPlayingHome({super.key});
 
   @override
-  State<MobileNowPlayingProviderPage> createState() =>
-      _MobileNowPlayingProviderPageState();
+  State<MobileNowPlayingHome> createState() => _MobileNowPlayingHomeState();
 }
 
-class _MobileNowPlayingProviderPageState
-    extends State<MobileNowPlayingProviderPage> {
+class _MobileNowPlayingHomeState extends State<MobileNowPlayingHome> {
   @override
   void initState() {
     init();
@@ -66,41 +64,15 @@ class _MobileNowPlayingProviderPageState
   // Playlist
   // ---------------------------------------------------------------------------
 
-  void showPlayList() {
-    showModalBottomSheet(
-      context: context,
-      isScrollControlled: true,
-      showDragHandle: true,
-      useSafeArea: true,
-      builder: (context) {
-        return FractionallySizedBox(
-          heightFactor: .90,
-          child: PlayerPlaylistMenu(),
-        );
-      },
-    );
-  }
+  void showPlayList() => PlayerPlaylistMenu.show(context);
 
-  void showItemMenu() {
-    showModalBottomSheet(
-      context: context,
-      isScrollControlled: true,
-      showDragHandle: true,
-      useSafeArea: true,
-      builder: (context) =>
-          AudioItemMenu(file: pc.state.current!, showContentAnimation: true),
-    );
-  }
+  void showItemMenu() => AudioItemMenu.show(
+    context,
+    file: pc.state.current!,
+    showContentAnimation: true,
+  );
 
-  void showVolumeMenu() {
-    showModalBottomSheet(
-      context: context,
-      isScrollControlled: true,
-      showDragHandle: true,
-      useSafeArea: true,
-      builder: (context) => SoundVolumeMenu(),
-    );
-  }
+  void showVolumeMenu() => SoundVolumeMenu.show(context);
 
   void goSleepTimerPage() {
     context.pushMaterialPageRoute(builder: (mainCtx) => SleepTimerPage());

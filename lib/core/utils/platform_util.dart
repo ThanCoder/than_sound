@@ -10,22 +10,21 @@ import 'package:than_sound/core/utils/p_utils.dart';
 
 class PlatformUtil {
   static final isDesktopNotifier = ValueNotifier(false);
-  
+
   static Future<void> launchUrl(String url) async {
     if (Platform.isLinux) {
-      await ThanPkgLinux.getInstance.launcher.launchUrl(url);
+      await ThanPkgLinux.instance.launcher.launchUrl(url);
       return;
     }
     if (Platform.isAndroid) {
-      await ThanPkgAndroid.getInstance.launchHandler.launchUrl(url);
+      await ThanPkgAndroid.instance.launchHandler.launchUrl(url);
       return;
     }
   }
 
   static Future<String> getOutPath(String name) async {
     if (Platform.isLinux) {
-      final p = await ThanPkgLinux.getInstance.pathHandler
-          .getDownloadsDirectory();
+      final p = await ThanPkgLinux.instance.pathHandler.getDownloadsDirectory();
       final dir = Directory(p!.join(PUtils.instance.appName));
       if (!dir.existsSync()) {
         await dir.create(recursive: true);
@@ -33,7 +32,7 @@ class PlatformUtil {
       return dir.join(name);
     }
     if (Platform.isAndroid) {
-      final p = ThanPkgAndroid.getInstance.pathHandler.getDownloadPath().join(
+      final p = ThanPkgAndroid.instance.pathHandler.getDownloadPath().join(
         name,
       );
       final dir = Directory(p.join(PUtils.instance.appName));

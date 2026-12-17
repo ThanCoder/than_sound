@@ -27,8 +27,8 @@ class ShareController {
         'message': 'Than Sound Api Server',
         '/api': 'audio file list',
         '/api/thumbnail/:id': 'cover data',
-        '/api/audio/:id': 'book data && download data',
-        '/api/audio/path?path=[path]': 'book data && download data',
+        '/api/audio/:id': 'book data && sendFile data',
+        '/api/audio/path?path=[path]': 'book data && sendFile data',
       });
     });
     _router.get('/api', (ctx) async {
@@ -63,14 +63,14 @@ class ShareController {
             );
             await thumb.writeAsBytes(data.buffer.asUint8List());
           }
-          await ctx.response.download(thumb);
+          await ctx.response.sendFile(thumb);
           return;
         } catch (e) {
           debugPrint('[ShareController:`_router.get(/api/thumbnail/:id,`]: $e');
         }
       }
 
-      await ctx.response.download(coverFile);
+      await ctx.response.sendFile(coverFile);
     });
 
     _router.get('/api/audio/:id', (ctx) async {
@@ -89,7 +89,7 @@ class ShareController {
       }
       final audioFile = File(audio.path);
 
-      await ctx.response.download(audioFile);
+      await ctx.response.sendFile(audioFile);
     });
 
     _router.get('/api/audio/path', (ctx) async {
@@ -108,7 +108,7 @@ class ShareController {
       }
       final audioFile = File(audio.path);
 
-      await ctx.response.download(audioFile);
+      await ctx.response.sendFile(audioFile);
     });
     server.setRouter(_router);
   }

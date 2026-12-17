@@ -56,7 +56,7 @@ class _AudioListPageState extends State<AudioListPage> {
   Future<void> init({bool usedCache = true}) async {
     try {
       if (Platform.isAndroid) {
-        final pkg = ThanPkgAndroid.getInstance.storagePermissionHandler;
+        final pkg = ThanPkgAndroid.instance.storagePermissionHandler;
         if (!await pkg.isStoragePermissionGranted()) {
           await pkg.requestStoragePermission();
 

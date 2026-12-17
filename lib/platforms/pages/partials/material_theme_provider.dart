@@ -33,12 +33,12 @@ class MaterialThemeProvider extends StatefulWidget {
 
   static final themeTypeNotifier = ValueNotifier<MaterialThemeProviderType>(
     MaterialThemeProviderType.fromName(
-      CFBStore.getInstance.getString(appThemeKey),
+      CFBStore.instance.getString(appThemeKey),
     ),
   );
   static void setTheme(MaterialThemeProviderType type) {
     themeTypeNotifier.value = type;
-    CFBStore.getInstance.putAndWriteAll(appThemeKey, type.name);
+    CFBStore.instance.putAndWriteAll(appThemeKey, type.name);
   }
 }
 
@@ -49,7 +49,7 @@ class _MaterialThemeProviderState extends State<MaterialThemeProvider>
     WidgetsBinding.instance.addObserver(this);
     MaterialThemeProvider.themeTypeNotifier.value =
         MaterialThemeProviderType.fromName(
-          CFBStore.getInstance.getString(appThemeKey),
+          CFBStore.instance.getString(appThemeKey),
         );
     super.initState();
   }

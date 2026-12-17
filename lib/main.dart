@@ -34,12 +34,12 @@ void main() async {
   await AppUtil.instance.init();
 
   if (Platform.isLinux) {
-    // print('main: ${CFBStore.getInstance.getDouble(linuxWindowWidthKey)}');
-    await ThanPkgLinux.getInstance.window.setWindowSize(
-      width: CFBStore.getInstance
+    // print('main: ${CFBStore.instance.getDouble(linuxWindowWidthKey)}');
+    await ThanPkgLinux.instance.window.setWindowSize(
+      width: CFBStore.instance
           .getDouble(linuxWindowWidthKey, linuxWindowMinWidth)
           .toInt(),
-      height: CFBStore.getInstance
+      height: CFBStore.instance
           .getDouble(linuxWindowHeightKey, linuxWindowMinHeight)
           .toInt(),
     );

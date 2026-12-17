@@ -17,7 +17,7 @@ class AudioFloatWidget extends StatelessWidget {
     final con = ControllerManager.read<PlayerStateController>();
 
     return GestureDetector(
-      onTap: () => goContent(context),
+      onTap: () => goNowPlayingHome(context),
       onLongPress: () => showCloseDialog(context),
       onSecondaryTap: () => showCloseDialog(context),
       child: ClipRRect(

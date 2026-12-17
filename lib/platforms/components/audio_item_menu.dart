@@ -28,6 +28,19 @@ class AudioItemMenu extends StatefulWidget {
 
   @override
   State<AudioItemMenu> createState() => _AudioItemMenuState();
+
+  static Future<void> show(
+    BuildContext context, {
+    required AudioFile file,
+    bool showContentAnimation = true,
+  }) => showModalBottomSheet(
+    context: context,
+    isScrollControlled: true,
+    showDragHandle: true,
+    useSafeArea: true,
+    builder: (context) =>
+        AudioItemMenu(file: file, showContentAnimation: showContentAnimation),
+  );
 }
 
 class _AudioItemMenuState extends State<AudioItemMenu> {

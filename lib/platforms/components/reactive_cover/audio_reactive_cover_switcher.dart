@@ -21,12 +21,12 @@ class AudioReactiveCoverSwitcher extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return StreamBuilder(
-      stream: CFBStore.getInstance.events.where(
+      stream: CFBStore.instance.events.where(
         (e) => e is PutValue && e.key == audioContentUseReactiveCoverTypeKey,
       ),
       builder: (context, asyncSnapshot) {
         final reactiveCoverType = ReactiveCoverType.fromValue(
-          CFBStore.getInstance.getString(audioContentUseReactiveCoverTypeKey),
+          CFBStore.instance.getString(audioContentUseReactiveCoverTypeKey),
         );
         if (reactiveCoverType == .none) {
           return child;

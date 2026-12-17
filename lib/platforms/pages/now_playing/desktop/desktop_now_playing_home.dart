@@ -10,14 +10,14 @@ import 'package:than_sound/platforms/components/audio_thumbnail.dart';
 import 'package:than_sound/platforms/components/current_music_visualizer_widget.dart';
 import 'package:than_sound/platforms/components/sound_volume_menu.dart';
 
-class DesktopNowPlayingPage extends StatefulWidget {
-  const DesktopNowPlayingPage({super.key});
+class DesktopNowPlayingHome extends StatefulWidget {
+  const DesktopNowPlayingHome({super.key});
 
   @override
-  State<DesktopNowPlayingPage> createState() => _DesktopNowPlayingPageState();
+  State<DesktopNowPlayingHome> createState() => _DesktopNowPlayingHomeState();
 }
 
-class _DesktopNowPlayingPageState extends State<DesktopNowPlayingPage> {
+class _DesktopNowPlayingHomeState extends State<DesktopNowPlayingHome> {
   final pCon = ControllerManager.read<PlayerStateController>();
   ColorScheme get col => Theme.of(context).colorScheme;
 

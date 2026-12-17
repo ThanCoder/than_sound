@@ -23,7 +23,7 @@ class _PlatformMainScreenState extends State<PlatformMainScreen> {
     if (constraints == null) return;
     _saveTimer?.cancel();
     _saveTimer = Timer(Duration(seconds: 3), () {
-      CFBStore.getInstance
+      CFBStore.instance
           .put(linuxWindowWidthKey, constraints!.maxWidth)
           .put(linuxWindowHeightKey, constraints!.maxHeight)
           .writeAll();

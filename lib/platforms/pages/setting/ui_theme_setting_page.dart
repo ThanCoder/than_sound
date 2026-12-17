@@ -35,7 +35,7 @@ class _UiThemeSettingPageState extends State<UiThemeSettingPage> {
     );
   }
 
-  final store = CFBStore.getInstance;
+  final store = CFBStore.instance;
 
   Widget pickColorSeed() {
     final col = context.colorScheme;

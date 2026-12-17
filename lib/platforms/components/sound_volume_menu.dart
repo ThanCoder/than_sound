@@ -9,6 +9,16 @@ class SoundVolumeMenu extends StatefulWidget {
 
   @override
   State<SoundVolumeMenu> createState() => _SoundVolumeMenuState();
+
+  static Future<void> show(BuildContext context) async {
+    showModalBottomSheet(
+      context: context,
+      isScrollControlled: true,
+      showDragHandle: true,
+      useSafeArea: true,
+      builder: (context) => SoundVolumeMenu(),
+    );
+  }
 }
 
 class _SoundVolumeMenuState extends State<SoundVolumeMenu> {

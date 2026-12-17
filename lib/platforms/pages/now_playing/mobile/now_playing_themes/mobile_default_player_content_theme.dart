@@ -16,9 +16,9 @@ import 'package:than_sound/platforms/components/waveform/waveform_widget/wavefor
 import 'package:than_sound/platforms/components/audio_thumbnail.dart';
 import 'package:than_sound/platforms/components/c_slider.dart';
 import 'package:than_sound/platforms/pages/library/favourite/favourite_button.dart';
-import 'package:than_sound/platforms/player_theme/interfaces/i_player_theme.dart';
-import 'package:than_sound/platforms/player_theme/interfaces/player_ui_context.dart';
-import 'package:than_sound/platforms/mobile/mobile_player_ui_actions.dart';
+import 'package:than_sound/platforms/pages/now_playing/player_theme/interfaces/i_player_theme.dart';
+import 'package:than_sound/platforms/pages/now_playing/player_theme/interfaces/player_ui_context.dart';
+import 'package:than_sound/platforms/pages/now_playing/mobile/mobile_player_ui_actions.dart';
 import 'package:than_sound/platforms/ui_config/config/ui_content_blur_config.dart';
 
 class MobileDefaultPlayerContentTheme extends IPlayerTheme {

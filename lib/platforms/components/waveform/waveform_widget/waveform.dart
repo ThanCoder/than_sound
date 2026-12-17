@@ -52,7 +52,7 @@ class _WaveformState extends State<Waveform> {
     super.dispose();
   }
 
-  final config = CFBStore.getInstance;
+  final config = CFBStore.instance;
   WaveFormType get currentType =>
       WaveFormType.fromValue(config.getString(audioContentWaveFormTypeKey));
 
@@ -74,7 +74,7 @@ class _WaveformState extends State<Waveform> {
     _configSub = config.stream.put.listen((event) {
       if (event.key != audioContentUseReactiveCoverTypeKey) return;
       final reactiveCoverType = ReactiveCoverType.fromValue(
-        CFBStore.getInstance.getString(audioContentUseReactiveCoverTypeKey),
+        CFBStore.instance.getString(audioContentUseReactiveCoverTypeKey),
       );
       if (reactiveCoverType == .none) {
         _pcmSub?.cancel();

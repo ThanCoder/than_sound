@@ -10,6 +10,7 @@ import 'package:than_pkg_linux/than_pkg_linux.dart';
 import 'package:than_sound/const_keys.dart';
 import 'package:than_sound/core/models/audio_file.dart';
 import 'package:than_sound/core/models/audio_meta.dart';
+import 'package:than_sound/core/utils/app_util.dart';
 import 'package:than_sound/core/utils/file_utils.dart';
 import 'package:than_sound/core/utils/p_utils.dart';
 
@@ -18,17 +19,17 @@ class AudioScanner {
     final scanFolders = <String>[];
     if (Platform.isLinux) {
       scanFolders.add(
-        (await ThanPkgLinux.getInstance.pathHandler
+        (await ThanPkgLinux.instance.pathHandler
             .getApplicationDocumentsDirectory())!,
       );
       scanFolders.add(
-        (await ThanPkgLinux.getInstance.pathHandler.getDownloadsDirectory())!,
+        (await ThanPkgLinux.instance.pathHandler.getDownloadsDirectory())!,
       );
       scanFolders.add(
-        (await ThanPkgLinux.getInstance.pathHandler.getDesktopDirectory())!,
+        (await ThanPkgLinux.instance.pathHandler.getDesktopDirectory())!,
       );
       scanFolders.add(
-        (await ThanPkgLinux.getInstance.pathHandler.getPicturesDirectory())!,
+        (await ThanPkgLinux.instance.pathHandler.getPicturesDirectory())!,
       );
       final home = Platform.environment['HOME'];
       if (home != null) {
@@ -38,7 +39,7 @@ class AudioScanner {
     }
     if (Platform.isAndroid) {
       scanFolders.add(
-        ThanPkgAndroid.getInstance.pathHandler.getDeviceStoragePath(),
+        ThanPkgAndroid.instance.pathHandler.getDeviceStoragePath(),
       );
     }
     return scanFolders;
@@ -46,13 +47,20 @@ class AudioScanner {
 
   static Future<List<AudioFile>> scanPlatform() async {
     if (Platform.isAndroid) {
-      return await _scanAndroid();
+      // android media selector
+      final cf = AppUtil.instance.config;
+      if (cf.getBool(
+        useAndroidAudioMediaScannerKey,
+        useAndroidAudioMediaScanner,
+      )) {
+        return await _scanAndroidMedia();
+      }
     }
-    return await scan();
+    return await _scan();
   }
 
-  static Future<List<AudioFile>> _scanAndroid() async {
-    final list = await ThanPkgAndroid.getInstance.mediaSelector.fetchAudio();
+  static Future<List<AudioFile>> _scanAndroidMedia() async {
+    final list = await ThanPkgAndroid.instance.mediaSelector.fetchAudio();
     if (list.isEmpty) return [];
 
     final cachePath = PUtils.instance.getCachePath();
@@ -83,10 +91,10 @@ class AudioScanner {
     });
   }
 
-  static Future<List<AudioFile>> scan() async {
+  static Future<List<AudioFile>> _scan() async {
     final roots = await getScanRootPath();
     final cachePath = PUtils.instance.getCachePath();
-    final minAudioFileSize = 1024 * 20;
+    final minAudioFileSize = audioScanMinFileSize;
     return await Isolate.run(() async {
       List<AudioFile> list = [];
 

@@ -16,6 +16,19 @@ class PlayerPlaylistMenu extends StatefulWidget {
 
   @override
   State<PlayerPlaylistMenu> createState() => _PlayerPlaylistMenuState();
+
+  static Future<void> show(BuildContext context) => showModalBottomSheet(
+    context: context,
+    isScrollControlled: true,
+    showDragHandle: true,
+    useSafeArea: true,
+    builder: (context) {
+      return FractionallySizedBox(
+        heightFactor: .90,
+        child: PlayerPlaylistMenu(),
+      );
+    },
+  );
 }
 
 class _PlayerPlaylistMenuState extends State<PlayerPlaylistMenu> {

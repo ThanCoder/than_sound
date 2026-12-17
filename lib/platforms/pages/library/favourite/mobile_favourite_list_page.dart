@@ -6,10 +6,9 @@ import 'package:than_sound/core/controllers/interfaces/i_controller.dart';
 import 'package:than_sound/core/controllers/player_state/player_state_controller.dart';
 import 'package:than_sound/core/models/audio_file.dart';
 import 'package:than_sound/core/utils/platform_util.dart';
-import 'package:than_sound/ui/build_context_x.dart';
+import 'package:than_sound/router.dart';
 import 'package:than_sound/ui/components/refresh_button.dart';
 import 'package:than_sound/platforms/components/audio_item_menu.dart';
-import 'package:than_sound/platforms/desktop/desktop_now_playing_page.dart';
 import 'package:than_sound/platforms/mobile/components/audio_float_widget.dart';
 import 'package:than_sound/platforms/components/audio_list_item.dart';
 import 'package:than_sound/platforms/pages/library/favourite/favourite_controller.dart';
@@ -36,11 +35,7 @@ class _MobileFavouriteListPageState extends State<MobileFavouriteListPage> {
   void playAudio(AudioFile file) {
     final current = pCon.state.current;
     if (current != null && current.id == file.id && pCon.state.playing) {
-      if (PlatformUtil.isDesktopNotifier.value) {
-        context.pushMaterialPageRoute(
-          builder: (mainCtx) => DesktopNowPlayingPage(),
-        );
-      }
+      goNowPlayingHome(context);
       return;
     }
     pCon.actions.setTracks(con.files, source: const FavouriteStateSource());

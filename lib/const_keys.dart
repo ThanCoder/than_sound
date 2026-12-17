@@ -6,6 +6,7 @@ const String appColorSeedKey = 'app-color-seed-key';
 const String appEnableColorSeedKey = 'app-use-color-seed-key';
 
 /*****************Ui List********************************** */
+const double appUseUiDesktopMinWidth = 700;
 const String audioBackgroundBlurColorKeyName = 'audio-background-blur-color';
 const double audioSliverListItemHeight = 80;
 const double audioSliverListDesktopItemHeight = 80;
@@ -28,12 +29,18 @@ const String audioBassConfigKey = 'audioBassConfigKey';
 const String audioTrebleConfigKey = 'audioTrebleConfigKey';
 const String audioAmplitudeAnimationTypeKey = 'audio-amplitude-animation-type';
 const String audioBluetoothControlKeyName = 'audio-bluetooth-control';
-const String audioFilterDurationEnableKeyName = 'audioFilterDurationEnableKeyName';
-const String audioFilterDurationValueKeyName = 'audioFilterDurationValueKeyName';
+const String audioFilterDurationEnableKeyName =
+    'audioFilterDurationEnableKeyName';
+const String audioFilterDurationValueKeyName =
+    'audioFilterDurationValueKeyName';
 const String audioVolumeKeyName = 'audio-volume';
 const String audioPlayerLoopKey = 'audioPlayerLoopKey';
 const String audioPlayerShuffleKey = 'audioPlayerShuffleKey';
 const String audioPlayerVolumeKey = 'audioPlayerVolumeKey';
+
+/*****************Audio Setting Config********************************** */
+const String useAndroidAudioMediaScannerKey = 'useAndroidAudioMediaScannerKey';
+const bool useAndroidAudioMediaScanner = true;
 
 /*****************Audio Utils********************************** */
 final int audioScanMinFileSize = 1024 * 20;

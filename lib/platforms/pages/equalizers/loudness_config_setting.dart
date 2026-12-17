@@ -13,7 +13,7 @@ class LoudnessConfigSetting extends StatefulWidget {
 }
 
 class _LoudnessConfigSettingState extends State<LoudnessConfigSetting> {
-  final store = CFBStore.getInstance;
+  final store = CFBStore.instance;
 
   @override
   Widget build(BuildContext context) {

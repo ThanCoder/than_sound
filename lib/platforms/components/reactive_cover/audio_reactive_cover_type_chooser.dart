@@ -7,7 +7,7 @@ import 'package:than_sound/platforms/components/reactive_cover/reactive_cover_ty
 class AudioReactiveCoverTypeChooser extends StatelessWidget {
   AudioReactiveCoverTypeChooser({super.key});
 
-  final store = CFBStore.getInstance;
+  final store = CFBStore.instance;
 
   final list = ReactiveCoverType.values
       .map(
@@ -23,7 +23,7 @@ class AudioReactiveCoverTypeChooser extends StatelessWidget {
     final colorScheme = Theme.of(context).colorScheme;
 
     return StreamBuilder(
-      stream: CFBStore.getInstance.events.where(
+      stream: CFBStore.instance.events.where(
         (e) => e is PutValue && e.key == audioContentUseReactiveCoverTypeKey,
       ),
       builder: (context, _) {

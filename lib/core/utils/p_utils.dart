@@ -28,9 +28,9 @@ class PUtils {
       appName = info.appName;
 
       if (Platform.isLinux) {
-        final cfDir = await ThanPkgLinux.getInstance.pathHandler
+        final cfDir = await ThanPkgLinux.instance.pathHandler
             .getApplicationConfigDirectory();
-        final cDir = await ThanPkgLinux.getInstance.pathHandler
+        final cDir = await ThanPkgLinux.instance.pathHandler
             .getApplicationTemporaryDirectory();
 
         if (cfDir != null) {
@@ -41,17 +41,15 @@ class PUtils {
         }
       }
       if (Platform.isAndroid) {
-        final path = ThanPkgAndroid.getInstance.pathHandler
-            .getDeviceStoragePath();
+        final path = ThanPkgAndroid.instance.pathHandler.getDeviceStoragePath();
         androidRootDirPath = PathBuf(path).join('.$packageName').path;
         // cache
-        final cache = await ThanPkgAndroid.getInstance.pathHandler
-            .getCachePath();
+        final cache = await ThanPkgAndroid.instance.pathHandler.getCachePath();
         if (cache != null) {
           cacheDir = Directory(cache);
         }
         // config
-        final cf = await ThanPkgAndroid.getInstance.pathHandler.getFilesPath();
+        final cf = await ThanPkgAndroid.instance.pathHandler.getFilesPath();
         if (cf != null) {
           configDir = Directory(cf.join('config'));
         }
