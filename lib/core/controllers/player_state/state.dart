@@ -13,7 +13,7 @@ class PlayerState {
   bool end = false;
   bool isShuffle = false;
   bool showFloatWidget = false;
-  AudioFileSource source = NoneAudioSource();
+  AudioFileSource source = .none();
   Duration duration = .new(seconds: 0);
   Duration position = .new(seconds: 0);
   PlayerLoop loop = .playlist;

@@ -9,6 +9,7 @@ import 'package:than_sound/const_keys.dart';
 import 'package:than_sound/core/controllers/player_state/player_state_controller.dart';
 import 'package:than_sound/core/models/audio_file.dart';
 import 'package:than_sound/exts.dart';
+import 'package:than_sound/platforms/pages/now_playing/desktop/desktop_lyrics.dart';
 import 'package:than_sound/ui/build_context_x.dart';
 import 'package:than_sound/platforms/components/audio_loop_button.dart';
 import 'package:than_sound/platforms/components/reactive_cover/audio_reactive_cover_switcher.dart';
@@ -43,6 +44,7 @@ class _DefaultPlayerViewState extends State<_DefaultPlayerView> {
   MobilePlayerUiActions get actions => ctx.uiActions as MobilePlayerUiActions;
 
   final double statusbarHeight = Platform.isLinux ? 0 : 40;
+  bool _showLyrics = false;
 
   @override
   Widget build(BuildContext context) {
@@ -56,8 +58,23 @@ class _DefaultPlayerViewState extends State<_DefaultPlayerView> {
       fit: StackFit.expand,
       children: [
         RepaintBoundary(child: _background(current)),
+        Positioned(
+          top: statusbarHeight,
+          bottom: 200,
+          left: 0,
+          right: 0,
+          child: _contentSwitcher(current),
+        ),
 
-        _playerContent(current),
+        Positioned(
+          bottom: 0,
+          height: 200,
+          left: 0,
+          right: 0,
+          child: Column(
+            children: [_controls(), const SizedBox(height: 4), _actions()],
+          ),
+        ),
         Positioned(
           top: 0,
           height: statusbarHeight,
@@ -121,6 +138,19 @@ class _DefaultPlayerViewState extends State<_DefaultPlayerView> {
     );
   }
 
+  Widget _contentSwitcher(AudioFile current) {
+    return GestureDetector(
+      onTap: () {
+        setState(() {
+          _showLyrics = !_showLyrics;
+        });
+      },
+      child: _showLyrics
+          ? DesktopLyrics(stream: ctx.stream, state: state, file: current)
+          : _playerContent(current),
+    );
+  }
+
   Widget _playerContent(AudioFile current) {
     return Padding(
       padding: const EdgeInsets.fromLTRB(20, 8, 20, 4),
@@ -130,18 +160,10 @@ class _DefaultPlayerViewState extends State<_DefaultPlayerView> {
           SizedBox(height: statusbarHeight),
 
           _header(current),
-
           const SizedBox(height: 12),
 
           Expanded(child: _mainPlayer(current)),
-
           const SizedBox(height: 8),
-
-          _controls(),
-
-          const SizedBox(height: 4),
-
-          _actions(),
         ],
       ),
     );

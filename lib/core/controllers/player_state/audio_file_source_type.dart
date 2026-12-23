@@ -1,7 +1,7 @@
 part of 'player_state_controller.dart';
 
 sealed class AudioFileSource {
-  const AudioFileSource();
+  const new();
 
   bool isSome(AudioFileSource other) {
     return switch ((this, other)) {
@@ -13,6 +13,11 @@ sealed class AudioFileSource {
       _ => false,
     };
   }
+
+  factory AudioFileSource.none() => const NoneAudioSource();
+  factory AudioFileSource.allFileState() => const AllFileStateSource();
+  factory AudioFileSource.favouriteState() => const FavouriteStateSource();
+  factory AudioFileSource.libState(String id) => LibStateSource(id);
 }
 
 class NoneAudioSource extends AudioFileSource {

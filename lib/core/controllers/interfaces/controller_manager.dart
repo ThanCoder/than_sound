@@ -22,13 +22,22 @@ class ControllerManager {
   }
 
   static T read<T extends IController>() {
-    final controller = _controllers[T];
+    final controller = readOrNull<T>();
 
     if (controller == null) {
       throw FlutterError('$T ကို Register မလုပ်ရသေးပါ။');
     }
 
-    return controller as T;
+    return controller;
+  }
+
+  static T? readOrNull<T extends IController>() {
+    final controller = _controllers[T];
+
+    if (controller != null) {
+      return controller as T;
+    }
+    return null;
   }
 
   static bool has<T extends IController>() {

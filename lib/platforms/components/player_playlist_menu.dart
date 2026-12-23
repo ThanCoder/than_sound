@@ -143,6 +143,7 @@ class _PlayerPlaylistMenuState extends State<PlayerPlaylistMenu> {
     return StreamBuilder(
       stream: pCon.stream.playOrder,
       builder: (context, asyncSnapshot) {
+        
         return SliverReorderableList(
           itemCount: pCon.state.playOrder.length,
           itemExtent: audioSliverListItemHeight,

@@ -5,7 +5,7 @@ import 'package:material_ui/material_ui.dart';
 part 'controller_manager.dart';
 
 abstract class IControllerEvent {
-  const IControllerEvent();
+  const new();
 }
 
 abstract class IController {
@@ -18,6 +18,9 @@ abstract class IController {
   void addEvent(IControllerEvent event) {
     _eventController.add(event);
   }
+
+  T read<T extends IController>() => ControllerManager.read<T>();
+  T? readOrNull<T extends IController>() => ControllerManager.readOrNull<T>();
 }
 
 extension IControllerExt on Stream<IControllerEvent> {

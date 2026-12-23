@@ -1,60 +1,52 @@
 import 'package:material_ui/material_ui.dart';
+
 import '../build_context_x.dart';
 
 Future<String?> showPromptAlertDialog(
-  BuildContext context,
-  String promptText, {
-  bool barrierDismissible = true,
-  String? confirmText,
-  String? closeText,
-  String? title,
-  Color? confirmColor,
-  Color? confirmForegroundColor,
-  Color? closeColor,
-  Color? closeForegroundColor,
-  String? Function(String text)? onErrorCheck,
+  BuildContext context, {
+  required PromptAlertDialogProps props,
 }) async {
   return await showDialog<String>(
     context: context,
-    barrierDismissible: barrierDismissible,
-    builder: (context) => PromptAlertDialog(
-      promptText: promptText,
-      title: title,
-      closeText: closeText,
-      confirmText: confirmText,
-      confirmColor: confirmColor,
-      confirmForegroundColor: confirmForegroundColor,
-      closeColor: closeColor,
-      closeForegroundColor: closeForegroundColor,
-      onErrorCheck: onErrorCheck,
-    ),
+    barrierDismissible: props.barrierDismissible,
+    builder: (context) => PromptAlertDialog(props: props),
   );
 }
 
-class PromptAlertDialog extends StatefulWidget {
-  const PromptAlertDialog({
-    super.key,
-    required this.promptText,
-    this.confirmText,
-    this.closeText,
-    this.title,
-    this.confirmColor,
-    this.confirmForegroundColor,
-    this.closeColor,
-    this.closeForegroundColor,
-    this.onErrorCheck,
-  });
-
+class PromptAlertDialogProps {
   final String promptText;
   final String? confirmText;
   final String? closeText;
   final String? title;
+  final int? maxLines;
 
   final Color? confirmColor;
   final Color? confirmForegroundColor;
   final Color? closeColor;
   final Color? closeForegroundColor;
   final String? Function(String text)? onErrorCheck;
+  final void Function(TextEditingController controller, String text)? onChanged;
+  final bool barrierDismissible;
+
+  const new({
+    required this.promptText,
+    this.confirmText,
+    this.closeText,
+    this.title,
+    this.maxLines,
+    this.confirmColor,
+    this.confirmForegroundColor,
+    this.closeColor,
+    this.closeForegroundColor,
+    this.onErrorCheck,
+    this.barrierDismissible = true,
+    this.onChanged,
+  });
+}
+
+class PromptAlertDialog extends StatefulWidget {
+  const PromptAlertDialog({super.key, required this.props});
+  final PromptAlertDialogProps props;
 
   @override
   State<PromptAlertDialog> createState() => _PromptAlertDialogState();
@@ -63,12 +55,18 @@ class PromptAlertDialog extends StatefulWidget {
 class _PromptAlertDialogState extends State<PromptAlertDialog> {
   final con = TextEditingController();
   final focusNode = FocusNode();
+  late PromptAlertDialogProps _props;
+
   @override
   void initState() {
-    con.text = widget.promptText;
+    _props = widget.props;
+    con.text = _props.promptText;
     focusNode.requestFocus();
     super.initState();
-    if (widget.onErrorCheck != null) {
+    if (_props.onChanged != null) {
+      _props.onChanged?.call(con, _props.promptText);
+    }
+    if (_props.onErrorCheck != null) {
       onChanged(con.text);
     }
   }
@@ -81,7 +79,8 @@ class _PromptAlertDialogState extends State<PromptAlertDialog> {
   }
 
   void onChanged(String val) {
-    final res = widget.onErrorCheck?.call(val);
+    _props.onChanged?.call(con, val);
+    final res = _props.onErrorCheck?.call(val);
     if (res != null) {
       errorText = res;
       setState(() {});
@@ -101,7 +100,7 @@ class _PromptAlertDialogState extends State<PromptAlertDialog> {
   Widget build(BuildContext context) {
     return AlertDialog.adaptive(
       title: Text(
-        widget.title ?? 'Prompt',
+        _props.title ?? 'Prompt',
         style: TextStyle(color: col.onSurface),
       ),
       scrollable: true,
@@ -110,26 +109,26 @@ class _PromptAlertDialogState extends State<PromptAlertDialog> {
       actions: [
         FilledButton(
           style: FilledButton.styleFrom(
-            backgroundColor: widget.closeColor ?? col.surfaceContainer,
-            foregroundColor: widget.closeForegroundColor ?? col.onSurface,
+            backgroundColor: _props.closeColor ?? col.surfaceContainer,
+            foregroundColor: _props.closeForegroundColor ?? col.onSurface,
           ),
           onPressed: () {
             context.pop();
           },
-          child: Text(widget.closeText ?? 'Close'),
+          child: Text(_props.closeText ?? 'Close'),
         ),
         FilledButton(
           style: FilledButton.styleFrom(
-            backgroundColor: widget.confirmColor ?? col.primaryContainer,
+            backgroundColor: _props.confirmColor ?? col.primaryContainer,
             foregroundColor:
-                widget.confirmForegroundColor ?? col.onPrimaryContainer,
+                _props.confirmForegroundColor ?? col.onPrimaryContainer,
           ),
           onPressed: errorText != null
               ? null
               : () {
                   context.pop<String>(con.text);
                 },
-          child: Text(widget.confirmText ?? 'Confirm'),
+          child: Text(_props.confirmText ?? 'Confirm'),
         ),
       ],
     );
@@ -143,6 +142,7 @@ class _PromptAlertDialogState extends State<PromptAlertDialog> {
         border: OutlineInputBorder(),
         errorText: errorText,
       ),
+      maxLines: _props.maxLines,
       onChanged: onChanged,
       onSubmitted: (value) {
         if (errorText != null) return;

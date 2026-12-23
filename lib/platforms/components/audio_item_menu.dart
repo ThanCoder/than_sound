@@ -1,5 +1,6 @@
 import 'dart:io';
 
+import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'package:than_sound/core/controllers/all_audio/all_file_state_controller.dart';
@@ -101,6 +102,12 @@ class _AudioItemMenuState extends State<AudioItemMenu> {
                       ),
                     ],
                   ),
+                ),
+                IconButton(
+                  onPressed: () {
+                    Clipboard.setData(.new(text: widget.file.autoTitle));
+                  },
+                  icon: Icon(Icons.copy_outlined),
                 ),
               ],
             ),

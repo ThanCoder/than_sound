@@ -114,6 +114,7 @@ class _AudioListPageState extends State<AudioListPage> {
     return StreamBuilder(
       stream: con.stream,
       builder: (context, asyncSnapshot) {
+        
         return Scaffold(
           backgroundColor: context.colorScheme.surface,
           body: Stack(
@@ -196,7 +197,9 @@ class _AudioListPageState extends State<AudioListPage> {
 
           if (state.errorMessage.isEmpty)
             SliverToBoxAdapter(
-              child: SizedBox(height: pCon.state.showFloatWidget ? 130 : 90),
+              child: SizedBox(
+                height: pCon.state.showFloatWidget ? 130 : 90,
+              ),
             ),
         ],
       ),

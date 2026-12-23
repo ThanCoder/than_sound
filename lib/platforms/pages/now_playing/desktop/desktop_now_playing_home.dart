@@ -1,14 +1,17 @@
 import 'package:dart_core_extensions/dart_core_extensions.dart';
 import 'package:material_ui/material_ui.dart';
 
-import 'package:than_sound/core/controllers/interfaces/i_controller.dart';
 import 'package:than_sound/core/controllers/player_state/player_state_controller.dart';
 import 'package:than_sound/core/models/audio_file.dart';
+import 'package:than_sound/platforms/pages/now_playing/desktop/desktop_lyrics.dart';
+import 'package:than_sound/platforms/pages/now_playing/desktop/desktop_now_playing_controller.dart';
 import 'package:than_sound/ui/build_context_x.dart';
 import 'package:than_sound/platforms/components/audio_item_menu.dart';
 import 'package:than_sound/platforms/components/audio_thumbnail.dart';
 import 'package:than_sound/platforms/components/current_music_visualizer_widget.dart';
 import 'package:than_sound/platforms/components/sound_volume_menu.dart';
+
+enum NowPlayingTab { playlist, lyrics }
 
 class DesktopNowPlayingHome extends StatefulWidget {
   const DesktopNowPlayingHome({super.key});
@@ -18,33 +21,23 @@ class DesktopNowPlayingHome extends StatefulWidget {
 }
 
 class _DesktopNowPlayingHomeState extends State<DesktopNowPlayingHome> {
-  final pCon = ControllerManager.read<PlayerStateController>();
+  final con = DesktopNowPlayingController.instance;
+
   ColorScheme get col => Theme.of(context).colorScheme;
 
-  void showItemMenu() {
-    showModalBottomSheet(
-      context: context,
-      isScrollControlled: true,
-      showDragHandle: true,
-      useSafeArea: true,
-      builder: (context) =>
-          AudioItemMenu(file: pCon.state.current!, showContentAnimation: true),
-    );
-  }
+  NowPlayingTab _currentTab = NowPlayingTab.playlist;
 
-  void showVolumeMenu() {
-    showModalBottomSheet(
-      context: context,
-      isScrollControlled: true,
-      showDragHandle: true,
-      useSafeArea: true,
-      builder: (context) => SoundVolumeMenu(),
-    );
-  }
+  void showItemMenu() => AudioItemMenu.show(
+    context,
+    file: con.playerState.current!,
+    showContentAnimation: true,
+  );
+
+  void showVolumeMenu() => SoundVolumeMenu.show(context);
 
   void playSong(AudioFile file) async {
-    // await pCon.actions.setCurrent(file);
-    await pCon.actions.open(file);
+    // await con.playerActions.setCurrent(file);
+    await con.playerActions.open(file);
   }
 
   @override
@@ -57,11 +50,11 @@ class _DesktopNowPlayingHomeState extends State<DesktopNowPlayingHome> {
           children: [
             Row(
               children: [
-                Expanded(flex: 5, child: _playerSection()),
+                Expanded(flex: 7, child: _playerSection()),
 
-                const SizedBox(width: 24),
+                const SizedBox(width: 10),
 
-                Expanded(flex: 7, child: _playlistSection()),
+                Expanded(flex: 6, child: _playlistSection()),
               ],
             ),
             Positioned(
@@ -86,9 +79,9 @@ class _DesktopNowPlayingHomeState extends State<DesktopNowPlayingHome> {
 
   Widget _playerSection() {
     return StreamBuilder(
-      stream: pCon.stream.current,
+      stream: con.playerStream.current,
       builder: (context, asyncSnapshot) {
-        final current = pCon.state.current;
+        final current = con.playerState.current;
         return Padding(
           padding: const EdgeInsets.all(32),
           child: Column(
@@ -141,26 +134,33 @@ class _DesktopNowPlayingHomeState extends State<DesktopNowPlayingHome> {
 
   Widget _progress() {
     return StreamBuilder(
-      stream: pCon.stream.position,
+      stream: con.playerStream.position,
       builder: (context, asyncSnapshot) {
+        final duration = con.playerState.duration.inMilliseconds;
+        final position = con.playerState.position.inMilliseconds;
+
         return Column(
           children: [
             Slider(
-              max: pCon.state.duration.inSeconds.toDouble(),
-              value: pCon.state.position.inSeconds.toDouble(),
-              onChanged: (value) {
-                pCon.actions.seek(Duration(seconds: value.toInt()));
-              },
+              max: duration > 0 ? duration.toDouble() : 1,
+              value: position.clamp(0, duration > 0 ? duration : 1).toDouble(),
+              onChanged: duration <= 0
+                  ? null
+                  : (value) {
+                      con.playerActions.seek(
+                        Duration(milliseconds: value.toInt()),
+                      );
+                    },
             ),
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
                 Text(
-                  pCon.state.position.formatClockLabel(),
+                  con.playerState.position.formatClockLabel(),
                   style: TextStyle(color: Colors.white54, fontSize: 12),
                 ),
                 Text(
-                  pCon.state.duration.formatClockLabel(),
+                  con.playerState.duration.formatClockLabel(),
 
                   style: TextStyle(color: Colors.white54, fontSize: 12),
                 ),
@@ -178,23 +178,23 @@ class _DesktopNowPlayingHomeState extends State<DesktopNowPlayingHome> {
       children: [
         IconButton(
           iconSize: 30,
-          onPressed: pCon.actions.prev,
+          onPressed: con.playerActions.prev,
           icon: const Icon(Icons.skip_previous_rounded),
         ),
 
         const SizedBox(width: 20),
 
         FilledButton(
-          onPressed: pCon.actions.playPause,
+          onPressed: con.playerActions.playPause,
           style: FilledButton.styleFrom(
             shape: const CircleBorder(),
             padding: const EdgeInsets.all(20),
           ),
           child: StreamBuilder(
-            stream: pCon.stream.playing,
+            stream: con.playerStream.playing,
             builder: (context, asyncSnapshot) {
               return Icon(
-                pCon.state.playing
+                con.playerState.playing
                     ? Icons.pause_rounded
                     : Icons.play_arrow_outlined,
                 size: 30,
@@ -207,7 +207,7 @@ class _DesktopNowPlayingHomeState extends State<DesktopNowPlayingHome> {
 
         IconButton(
           iconSize: 30,
-          onPressed: pCon.actions.next,
+          onPressed: con.playerActions.next,
           icon: const Icon(Icons.skip_next_rounded),
         ),
         SizedBox(width: 10),
@@ -220,46 +220,82 @@ class _DesktopNowPlayingHomeState extends State<DesktopNowPlayingHome> {
   }
 
   Widget _playlistSection() {
-    return CustomScrollView(
-      slivers: [
-        // header
-        SliverPadding(
-          padding: const EdgeInsets.only(top: 32, right: 32, bottom: 32),
-          sliver: SliverList(
-            delegate: SliverChildListDelegate([
-              Row(
-                children: [
-                  Text(
-                    'Now Playing',
-                    style: TextStyle(
-                      color: col.onSurface,
-                      fontSize: 24,
-                      fontWeight: FontWeight.w700,
-                    ),
-                  ),
-
-                  const Spacer(),
-
-                  IconButton(
-                    onPressed: showItemMenu,
-                    icon: const Icon(Icons.more_horiz_rounded),
-                  ),
-                ],
-              ),
-
-              const SizedBox(height: 6),
-
+    return Padding(
+      padding: const EdgeInsets.only(top: 32, right: 32, bottom: 24),
+      child: Column(
+        children: [
+          Row(
+            children: [
               Text(
-                'PLAYLIST',
+                'Now Playing',
                 style: TextStyle(
                   color: col.onSurface,
-                  fontSize: 11,
+                  fontSize: 24,
                   fontWeight: FontWeight.w700,
                 ),
               ),
+              const Spacer(),
+              IconButton(
+                onPressed: showItemMenu,
+                icon: const Icon(Icons.more_horiz_rounded),
+              ),
+            ],
+          ),
 
-              const SizedBox(height: 12),
-            ]),
+          const SizedBox(height: 20),
+
+          SegmentedButton<NowPlayingTab>(
+            segments: const [
+              ButtonSegment(
+                value: NowPlayingTab.playlist,
+                label: Text('Playlist'),
+                icon: Icon(Icons.queue_music_rounded),
+              ),
+              ButtonSegment(
+                value: NowPlayingTab.lyrics,
+                label: Text('Lyrics'),
+                icon: Icon(Icons.lyrics_outlined),
+              ),
+            ],
+            selected: {_currentTab},
+            onSelectionChanged: (value) {
+              setState(() {
+                _currentTab = value.first;
+              });
+            },
+          ),
+
+          const SizedBox(height: 16),
+
+          Expanded(
+            child: AnimatedSwitcher(
+              duration: const Duration(milliseconds: 200),
+              child: switch (_currentTab) {
+                NowPlayingTab.playlist => _playlistContent(),
+                NowPlayingTab.lyrics => _lyricsContent(),
+              },
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _playlistContent() {
+    return CustomScrollView(
+      key: const ValueKey('playlist'),
+      slivers: [
+        SliverToBoxAdapter(
+          child: Padding(
+            padding: const EdgeInsets.only(bottom: 12),
+            child: Text(
+              'PLAYLIST',
+              style: TextStyle(
+                color: col.onSurfaceVariant,
+                fontSize: 11,
+                fontWeight: FontWeight.w700,
+              ),
+            ),
           ),
         ),
         _listWidget(),
@@ -267,31 +303,31 @@ class _DesktopNowPlayingHomeState extends State<DesktopNowPlayingHome> {
     );
   }
 
-  StreamBuilder<PlayerStateEvent> _listWidget() {
+  Widget _listWidget() {
     return StreamBuilder(
-      stream: pCon.stream.all.where(
+      stream: con.playerStream.all.where(
         (e) => e is CurrentChanged || e is PlayOrderChanged,
       ),
       builder: (context, asyncSnapshot) {
         return SliverReorderableList(
-          itemCount: pCon.state.playOrder.length,
+          itemCount: con.playerState.playOrder.length,
           itemBuilder: (context, index) {
-            final item = pCon.state.playOrder[index];
+            final item = con.playerState.playOrder[index];
             return Row(
               key: ValueKey(item.id),
               children: [
-                Expanded(child: _playlistItem(item, index)),
                 ReorderableDragStartListener(
                   index: index,
                   child: Icon(Icons.drag_handle),
                 ),
                 SizedBox(width: 10),
+                Expanded(child: _playlistItem(item, index)),
               ],
             );
           },
           onReorderItem: (oldIndex, newIndex) {
-            final item = pCon.state.playOrder.removeAt(oldIndex);
-            pCon.state.playOrder.insert(newIndex, item);
+            final item = con.playerState.playOrder.removeAt(oldIndex);
+            con.playerState.playOrder.insert(newIndex, item);
             setState(() {});
           },
         );
@@ -300,7 +336,7 @@ class _DesktopNowPlayingHomeState extends State<DesktopNowPlayingHome> {
   }
 
   Widget _playlistItem(AudioFile file, int index) {
-    final current = pCon.state.current;
+    final current = con.playerState.current;
     final selected = current != null && current.id == file.id;
 
     return MouseRegion(
@@ -372,4 +408,10 @@ class _DesktopNowPlayingHomeState extends State<DesktopNowPlayingHome> {
       ),
     );
   }
+
+  Widget _lyricsContent() => DesktopLyrics(
+    stream: con.playerStream,
+    state: con.playerState,
+    file: con.playerState.current!,
+  );
 }
