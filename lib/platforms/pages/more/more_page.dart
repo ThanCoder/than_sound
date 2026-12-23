@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:material_ui/material_ui.dart';
 
 import 'package:than_sound/core/utils/p_utils.dart';
@@ -5,12 +7,14 @@ import 'package:than_sound/ui/build_context_x.dart';
 import 'package:than_sound/ui/components/scrollable_columm.dart';
 import 'package:than_sound/platforms/pages/setting/audio_setting_page.dart';
 import 'package:than_sound/platforms/pages/setting/ui_theme_setting_page.dart';
-import 'package:than_sound/platforms/pages/app_about_dialog.dart';
+import 'package:than_sound/platforms/pages/more/app_about_dialog.dart';
 import 'package:than_sound/platforms/pages/dev_pages/dev_route_tile.dart';
 import 'package:than_sound/platforms/pages/share_server/server_home_page.dart';
 import 'package:than_sound/platforms/pages/partials/cache_manager.dart';
 import 'package:than_sound/platforms/pages/partials/material_theme_provider.dart';
 import 'package:than_sound/platforms/pages/partials/version_manager.dart';
+
+import 'create_linux_desktop_icon.dart';
 
 class MorePage extends StatefulWidget {
   const MorePage({super.key});
@@ -51,6 +55,15 @@ class _MorePageState extends State<MorePage> {
               );
             },
           ),
+          if (Platform.isLinux)
+            CreateLinuxDesktopIcon(
+              desktopFileName: 'than.sound',
+              assetIconPath: 'assets/logo/plain-empty-soft-pastel-gradient-background--smoot.png-1788456913333.png',
+              name: 'Than Sound',
+              genericName: 'Audio Player',
+              categories: 'Media Player',
+              comment: 'Media Player',
+            ),
           DevRouteTile(),
           AppAboutDialogListTile(descText: 'Audio Player Application.'),
           SizedBox(height: 50),

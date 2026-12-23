@@ -8,7 +8,7 @@ import 'package:than_sound/platforms/mobile/home/audio_list_page.dart';
 import 'package:than_sound/platforms/pages/library/lib_home_page.dart';
 import 'package:than_sound/platforms/pages/music_tracker/music_tracker_page.dart';
 import 'package:than_sound/platforms/pages/search/mobile_search_page.dart';
-import 'package:than_sound/platforms/pages/more_page.dart';
+import 'package:than_sound/platforms/pages/more/more_page.dart';
 
 class MobileHomeScreen extends StatefulWidget {
   const MobileHomeScreen({super.key});

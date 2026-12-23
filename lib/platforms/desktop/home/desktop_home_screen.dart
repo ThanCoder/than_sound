@@ -8,7 +8,7 @@ import 'package:than_sound/platforms/desktop/home/desktop_list_page.dart';
 import 'package:than_sound/platforms/pages/music_tracker/music_tracker_page.dart';
 import 'package:than_sound/platforms/pages/share_server/server_home_page.dart';
 import 'package:than_sound/platforms/pages/library/lib_home_page.dart';
-import 'package:than_sound/platforms/pages/more_page.dart';
+import 'package:than_sound/platforms/pages/more/more_page.dart';
 
 class DesktopHomeScreen extends StatefulWidget {
   const DesktopHomeScreen({super.key});
