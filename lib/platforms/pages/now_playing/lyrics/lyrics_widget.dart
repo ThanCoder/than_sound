@@ -5,11 +5,11 @@ import 'package:material_ui/material_ui.dart';
 import 'package:than_sound/core/controllers/player_state/player_state_controller.dart';
 import 'package:than_sound/core/lyrics/ilyrics_controller.dart';
 import 'package:than_sound/core/models/audio_file.dart';
-import 'package:than_sound/platforms/pages/now_playing/desktop/desktop_lyrics_sheet.dart';
+import 'package:than_sound/platforms/pages/now_playing/lyrics/lyrics_sheet.dart';
 import 'package:than_sound/ui/dialog/index.dart';
 import 'package:url_launcher/url_launcher.dart';
 
-class DesktopLyrics extends StatefulWidget {
+class LyricsWidget extends StatefulWidget {
   const new({
     super.key,
     required this.stream,
@@ -22,10 +22,10 @@ class DesktopLyrics extends StatefulWidget {
   final AudioFile file;
 
   @override
-  State<DesktopLyrics> createState() => _DesktopLyricsState();
+  State<LyricsWidget> createState() => _LyricsWidgetState();
 }
 
-class _DesktopLyricsState extends State<DesktopLyrics> {
+class _LyricsWidgetState extends State<LyricsWidget> {
   ColorScheme get col => Theme.of(context).colorScheme;
   final con = LyricsController.instance;
   StreamSubscription? _sub;
@@ -46,7 +46,7 @@ class _DesktopLyricsState extends State<DesktopLyrics> {
     super.dispose();
   }
 
-  void _showAddLyricsSheet() => DesktopLyricsSheet.show(
+  void _showAddLyricsSheet() => LyricsSheet.show(
     context,
     props: .new(
       controller: con,

@@ -3,7 +3,7 @@ import 'package:material_ui/material_ui.dart';
 
 import 'package:than_sound/core/controllers/player_state/player_state_controller.dart';
 import 'package:than_sound/core/models/audio_file.dart';
-import 'package:than_sound/platforms/pages/now_playing/desktop/desktop_lyrics.dart';
+import 'package:than_sound/platforms/pages/now_playing/lyrics/lyrics_widget.dart';
 import 'package:than_sound/platforms/pages/now_playing/desktop/desktop_now_playing_controller.dart';
 import 'package:than_sound/ui/build_context_x.dart';
 import 'package:than_sound/platforms/components/audio_item_menu.dart';
@@ -409,7 +409,7 @@ class _DesktopNowPlayingHomeState extends State<DesktopNowPlayingHome> {
     );
   }
 
-  Widget _lyricsContent() => DesktopLyrics(
+  Widget _lyricsContent() => LyricsWidget(
     stream: con.playerStream,
     state: con.playerState,
     file: con.playerState.current!,

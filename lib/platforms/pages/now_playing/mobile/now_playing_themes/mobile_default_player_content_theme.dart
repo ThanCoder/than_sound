@@ -9,7 +9,7 @@ import 'package:than_sound/const_keys.dart';
 import 'package:than_sound/core/controllers/player_state/player_state_controller.dart';
 import 'package:than_sound/core/models/audio_file.dart';
 import 'package:than_sound/exts.dart';
-import 'package:than_sound/platforms/pages/now_playing/desktop/desktop_lyrics.dart';
+import 'package:than_sound/platforms/pages/now_playing/lyrics/lyrics_widget.dart';
 import 'package:than_sound/ui/build_context_x.dart';
 import 'package:than_sound/platforms/components/audio_loop_button.dart';
 import 'package:than_sound/platforms/components/reactive_cover/audio_reactive_cover_switcher.dart';
@@ -146,7 +146,7 @@ class _DefaultPlayerViewState extends State<_DefaultPlayerView> {
         });
       },
       child: _showLyrics
-          ? DesktopLyrics(stream: ctx.stream, state: state, file: current)
+          ? LyricsWidget(stream: ctx.stream, state: state, file: current)
           : _playerContent(current),
     );
   }

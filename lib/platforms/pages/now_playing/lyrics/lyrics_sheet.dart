@@ -2,7 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:than_sound/core/lyrics/ilyrics_controller.dart';
 import 'package:than_sound/core/models/audio_file.dart';
 
-class DesktopLyricsSheetProps {
+class LyricsSheetProps {
   const new({
     required this.controller,
     required this.file,
@@ -17,26 +17,26 @@ class DesktopLyricsSheetProps {
   final VoidCallback searchOnline;
 }
 
-class DesktopLyricsSheet extends StatefulWidget {
+class LyricsSheet extends StatefulWidget {
   const new({super.key, required this.props});
-  final DesktopLyricsSheetProps props;
+  final LyricsSheetProps props;
 
   @override
-  State<DesktopLyricsSheet> createState() => _DesktopLyricsSheetState();
+  State<LyricsSheet> createState() => _LyricsSheetState();
 
   static Future<void> show(
     BuildContext context, {
-    required DesktopLyricsSheetProps props,
+    required LyricsSheetProps props,
   }) => showModalBottomSheet(
     context: context,
     showDragHandle: true,
     isScrollControlled: true,
     // backgroundColor: col.surfaceContainerLow,
-    builder: (context) => DesktopLyricsSheet(props: props),
+    builder: (context) => LyricsSheet(props: props),
   );
 }
 
-class _DesktopLyricsSheetState extends State<DesktopLyricsSheet> {
+class _LyricsSheetState extends State<LyricsSheet> {
   ColorScheme get col => Theme.of(context).colorScheme;
 
   @override
